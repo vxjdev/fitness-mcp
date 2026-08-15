@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fitness-dashboard",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-08-15",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // Server-side only: never shipped to the browser (fetched in lib/data.ts).
+  // FITNESS_API_TOKEN is a secret — set it with `wrangler secret put FITNESS_API_TOKEN`,
+  // do not add it here.
+  "vars": {
+    "FITNESS_API_URL": "https://fitness.vxjdev.com/api/dashboard-data"
+  },
+  // Attaches the custom domain on deploy (requires vxjdev.com to be on this
+  // Cloudflare account). Remove and set it manually in the dashboard if not.
+  "routes": [
+    { "pattern": "fitness-dashboard.vxjdev.com", "custom_domain": true }
+  ]
+}
